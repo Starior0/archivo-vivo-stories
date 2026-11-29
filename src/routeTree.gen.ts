@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuscarRouteImport } from './routes/buscar'
+import { Route as ContextoRouteImport } from './routes/contexto'
+import { Route as DescargasRouteImport } from './routes/descargas'
+import { Route as HistoriaVivaRouteImport } from './routes/historia-viva'
+import { Route as ProcesoRouteImport } from './routes/proceso'
+import { Route as ExposicionPaginaRouteImport } from './routes/exposicion.$pagina'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuscarRoute = BuscarRouteImport.update({
+  id: '/buscar',
+  path: '/buscar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContextoRoute = ContextoRouteImport.update({
+  id: '/contexto',
+  path: '/contexto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DescargasRoute = DescargasRouteImport.update({
+  id: '/descargas',
+  path: '/descargas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoriaVivaRoute = HistoriaVivaRouteImport.update({
+  id: '/historia-viva',
+  path: '/historia-viva',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProcesoRoute = ProcesoRouteImport.update({
+  id: '/proceso',
+  path: '/proceso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExposicionPaginaRoute = ExposicionPaginaRouteImport.update({
+  id: '/exposicion/$pagina',
+  path: '/exposicion/$pagina',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
+  '/contexto': typeof ContextoRoute
+  '/descargas': typeof DescargasRoute
+  '/historia-viva': typeof HistoriaVivaRoute
+  '/proceso': typeof ProcesoRoute
+  '/exposicion/$pagina': typeof ExposicionPaginaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
+  '/contexto': typeof ContextoRoute
+  '/descargas': typeof DescargasRoute
+  '/historia-viva': typeof HistoriaVivaRoute
+  '/proceso': typeof ProcesoRoute
+  '/exposicion/$pagina': typeof ExposicionPaginaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
+  '/contexto': typeof ContextoRoute
+  '/descargas': typeof DescargasRoute
+  '/historia-viva': typeof HistoriaVivaRoute
+  '/proceso': typeof ProcesoRoute
+  '/exposicion/$pagina': typeof ExposicionPaginaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/buscar'
+    | '/contexto'
+    | '/descargas'
+    | '/historia-viva'
+    | '/proceso'
+    | '/exposicion/$pagina'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/buscar'
+    | '/contexto'
+    | '/descargas'
+    | '/historia-viva'
+    | '/proceso'
+    | '/exposicion/$pagina'
+  id:
+    | '__root__'
+    | '/'
+    | '/buscar'
+    | '/contexto'
+    | '/descargas'
+    | '/historia-viva'
+    | '/proceso'
+    | '/exposicion/$pagina'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuscarRoute: typeof BuscarRoute
+  ContextoRoute: typeof ContextoRoute
+  DescargasRoute: typeof DescargasRoute
+  HistoriaVivaRoute: typeof HistoriaVivaRoute
+  ProcesoRoute: typeof ProcesoRoute
+  ExposicionPaginaRoute: typeof ExposicionPaginaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/buscar': {
+      id: '/buscar'
+      path: '/buscar'
+      fullPath: '/buscar'
+      preLoaderRoute: typeof BuscarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contexto': {
+      id: '/contexto'
+      path: '/contexto'
+      fullPath: '/contexto'
+      preLoaderRoute: typeof ContextoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/descargas': {
+      id: '/descargas'
+      path: '/descargas'
+      fullPath: '/descargas'
+      preLoaderRoute: typeof DescargasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historia-viva': {
+      id: '/historia-viva'
+      path: '/historia-viva'
+      fullPath: '/historia-viva'
+      preLoaderRoute: typeof HistoriaVivaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proceso': {
+      id: '/proceso'
+      path: '/proceso'
+      fullPath: '/proceso'
+      preLoaderRoute: typeof ProcesoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exposicion/$pagina': {
+      id: '/exposicion/$pagina'
+      path: '/exposicion/$pagina'
+      fullPath: '/exposicion/$pagina'
+      preLoaderRoute: typeof ExposicionPaginaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuscarRoute: BuscarRoute,
+  ContextoRoute: ContextoRoute,
+  DescargasRoute: DescargasRoute,
+  HistoriaVivaRoute: HistoriaVivaRoute,
+  ProcesoRoute: ProcesoRoute,
+  ExposicionPaginaRoute: ExposicionPaginaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
