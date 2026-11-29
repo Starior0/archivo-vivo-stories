@@ -3,7 +3,7 @@
 Sitio moderno en español para exhibir un documento histórico escaneado: imagen y texto corregido lado a lado, búsqueda, contexto, cita al archivo y una sección "Historia viva" fácil de editar. Los datos (imágenes, OCR, metadatos) se cargan desde un repositorio de GitHub que se configura después.
 
 ## Dirección visual
-Estilo editorial-archivo moderno: fondo papel cálido, tinta oscura, acento rojo lacre; titulares en serif clásica (Playfair Display), cuerpo en serif legible (Source Serif) y detalles en mono para metadatos. Texturas sutiles de papel, líneas finas tipo imprenta.
+Estilo editorial-archivo moderno y cálido: fondos blanco hueso y crema, textos en verde bosque profundo, superficies en verde salvia suave y acentos en verde oliva/musgo (sin tinta negra); titulares en serif clásica (Playfair Display), cuerpo en serif legible (Source Serif) y detalles en mono para metadatos. Texturas sutiles de papel, líneas finas tipo imprenta.
 
 ## Páginas
 1. **Inicio** — portada del documento, qué es el proyecto, accesos a Exposición, Búsqueda, Historia viva, Proceso y Descargas.
